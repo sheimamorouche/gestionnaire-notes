@@ -1,9 +1,56 @@
 """Gestionnaire de notes : suivi des notes et calcul de moyennes pondérées."""
 
 
+def lire_nombre(message, mini, maxi):
+    """Demande un nombre compris entre mini et maxi, jusqu'à obtenir une saisie valide."""
+    while True:
+        try:
+            valeur = float(input(message).replace(",", "."))
+        except ValueError:
+            print("Veuillez saisir un nombre.")
+            continue
+        if mini <= valeur <= maxi:
+            return valeur
+        print(f"La valeur doit être comprise entre {mini} et {maxi}.")
+
+
+def ajouter_note(notes):
+    matiere = input("Matière : ").strip().capitalize()
+    if not matiere:
+        print("La matière ne peut pas être vide.")
+        return
+    note = lire_nombre("Note sur 20 : ", 0, 20)
+    coef = lire_nombre("Coefficient : ", 0.1, 100)
+    notes.append({"matiere": matiere, "note": note, "coef": coef})
+    print("Note ajoutée.")
+
+
+def afficher_notes(notes):
+    if not notes:
+        print("Aucune note enregistrée.")
+        return
+    for i, n in enumerate(notes, start=1):
+        print(f"{i}. {n['matiere']} : {n['note']:g}/20 (coef. {n['coef']:g})")
+
+
 def main():
-    print("--- Gestionnaire de notes ---")
-    print("Projet en cours de développement.")
+    notes = []
+    actions = {
+        "1": ajouter_note,
+        "2": afficher_notes,
+    }
+    while True:
+        print("\n--- Gestionnaire de notes ---")
+        print("1. Ajouter une note")
+        print("2. Afficher les notes")
+        print("0. Quitter")
+        choix = input("Votre choix : ").strip()
+        if choix == "0":
+            break
+        if choix in actions:
+            actions[choix](notes)
+        else:
+            print("Choix invalide.")
 
 
 if __name__ == "__main__":
