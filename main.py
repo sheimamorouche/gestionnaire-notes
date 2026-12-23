@@ -71,18 +71,32 @@ def sauvegarder(notes):
     FICHIER.write_text(texte, encoding="utf-8")
 
 
+def supprimer_note(notes):
+    afficher_notes(notes)
+    if not notes:
+        return
+    numero = lire_nombre("Numéro à supprimer (0 pour annuler) : ", 0, len(notes))
+    if numero != int(numero):
+        print("Numéro invalide.")
+    elif numero:
+        notes.pop(int(numero) - 1)
+        print("Note supprimée.")
+
+
 def main():
     notes = charger()
     actions = {
         "1": ajouter_note,
         "2": afficher_notes,
         "3": afficher_moyennes,
+        "4": supprimer_note,
     }
     while True:
         print("\n--- Gestionnaire de notes ---")
         print("1. Ajouter une note")
         print("2. Afficher les notes")
         print("3. Afficher les moyennes")
+        print("4. Supprimer une note")
         print("0. Quitter")
         choix = input("Votre choix : ").strip()
         if choix == "0":
