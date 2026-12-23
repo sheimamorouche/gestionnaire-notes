@@ -1,5 +1,10 @@
 """Gestionnaire de notes : suivi des notes et calcul de moyennes pondérées."""
 
+import json
+from pathlib import Path
+
+FICHIER = Path(__file__).with_name("notes.json")
+
 
 def lire_nombre(message, mini, maxi):
     """Demande un nombre compris entre mini et maxi, jusqu'à obtenir une saisie valide."""
@@ -51,8 +56,23 @@ def afficher_moyennes(notes):
     print(f"Moyenne générale : {moyenne(notes):.2f}/20")
 
 
+def charger():
+    if not FICHIER.exists():
+        return []
+    try:
+        return json.loads(FICHIER.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        print("Fichier de notes illisible : démarrage avec une liste vide.")
+        return []
+
+
+def sauvegarder(notes):
+    texte = json.dumps(notes, ensure_ascii=False, indent=2)
+    FICHIER.write_text(texte, encoding="utf-8")
+
+
 def main():
-    notes = []
+    notes = charger()
     actions = {
         "1": ajouter_note,
         "2": afficher_notes,
@@ -69,6 +89,7 @@ def main():
             break
         if choix in actions:
             actions[choix](notes)
+            sauvegarder(notes)
         else:
             print("Choix invalide.")
 
