@@ -33,16 +33,36 @@ def afficher_notes(notes):
         print(f"{i}. {n['matiere']} : {n['note']:g}/20 (coef. {n['coef']:g})")
 
 
+def moyenne(notes):
+    """Moyenne pondérée, ou None si la liste est vide."""
+    if not notes:
+        return None
+    total = sum(n["note"] * n["coef"] for n in notes)
+    return total / sum(n["coef"] for n in notes)
+
+
+def afficher_moyennes(notes):
+    if not notes:
+        print("Aucune note enregistrée.")
+        return
+    for matiere in sorted({n["matiere"] for n in notes}):
+        groupe = [n for n in notes if n["matiere"] == matiere]
+        print(f"{matiere} : {moyenne(groupe):.2f}/20")
+    print(f"Moyenne générale : {moyenne(notes):.2f}/20")
+
+
 def main():
     notes = []
     actions = {
         "1": ajouter_note,
         "2": afficher_notes,
+        "3": afficher_moyennes,
     }
     while True:
         print("\n--- Gestionnaire de notes ---")
         print("1. Ajouter une note")
         print("2. Afficher les notes")
+        print("3. Afficher les moyennes")
         print("0. Quitter")
         choix = input("Votre choix : ").strip()
         if choix == "0":
